@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Flask API",
+            "type": "shell",
+            "command": "$env:ORACLE_USER=usuario; $env:ORACLE_PASSWORD=contraseña; $env:ORACLE_DSN=localhost/orclpdb1; .venv\\Scripts\\python.exe app.py",
+            "group": "build",
+            "problemMatcher": []
+        }
+    ]
+}
