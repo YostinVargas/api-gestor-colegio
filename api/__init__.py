@@ -7,6 +7,8 @@ from .tipo_asistencia import bp_tipo_asistencia
 from .reporte import bp_reporte
 from .horario import bp_horario
 from .asistencia import bp_asistencia
+from flask_swagger_ui import get_swaggerui_blueprint
+ 
 
 def register_routes(app):
     app.register_blueprint(bp_estudiante, url_prefix='/api/estudiante')
@@ -18,5 +20,18 @@ def register_routes(app):
     app.register_blueprint(bp_tipo_asistencia, url_prefix='/api/tipo-asistencia')
     app.register_blueprint(bp_reporte, url_prefix='/api/reporte')
     app.register_blueprint(bp_asistencia, url_prefix='/api/asistencia')
+    # Swagger UI configuration
+    SWAGGER_URL = '/swagger'
+    API_URL = '/static/openapi_spec.json'  # Path to your OpenAPI spec file
+    swaggerui_blueprint = get_swaggerui_blueprint(
+        SWAGGER_URL,
+        API_URL,
+        config={
+            'app_name': "API Documentation"
+        }
+    )
+    app.register_blueprint(swaggerui_blueprint, url_prefix=SWAGGER_URL)
+
+
     # You can register other blueprints here as needed
     # e.g., app.register_blueprint(bp_asistencia, url_prefix='/api/asistencia')

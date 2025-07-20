@@ -32,7 +32,7 @@ def guardar_materia():
         cursor.callproc("OPERACIONES.sp_op_guardar_materia",
         [
             data['nombre'],
-            data['descripcion'],
+            data['detalle'],
             data['estado'],
             response
         ])
@@ -73,7 +73,7 @@ def actualizar_materia(id_materia):
         [
             id_materia,
             data['nombre'],
-            data['descripcion'],
+            data['detalle'],
             data['estado'],
             response
         ])

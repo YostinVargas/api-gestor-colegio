@@ -1,4 +1,3 @@
-
 import oracledb
 from flask import Blueprint, jsonify, request
 from db.oracle_connection import get_oracle_connection
