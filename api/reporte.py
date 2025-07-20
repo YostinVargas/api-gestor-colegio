@@ -47,47 +47,43 @@ def consultar_reporte(id_reporte):
 def guardar_reporte():
     try:
         data = request.json
-
         asistencias = data.get("asistencias", [])
 
         connection = get_oracle_connection()
         cursor = connection.cursor()
 
-        # Obtener los tipos definidos en Oracle
+        # Obtener tipos definidos en Oracle
         tipo_asistencia_obj = connection.gettype("T_ASISTENCIA_OBJ")
         tipo_asistencias_tabla = connection.gettype("T_ASISTENCIA_TAB")
 
-        
-        # Crear la colección (tabla de objetos)
+        # Crear colección de asistencias
         lote_asistencias = tipo_asistencias_tabla.newobject()
 
         for asistencia in asistencias:
             obj = tipo_asistencia_obj.newobject()
             obj.ID_ESTUDIANTE_SECCION = asistencia['id_estudiante_seccion']
             obj.ID_TIPO_ASISTENCIA = asistencia['id_tipo_asistencia']
-            obj.ID_SECCION_LECTIVA = asistencia['id_seccion_lectiva']
             lote_asistencias.append(obj)
 
-        # Crear variable de salida para el ID del reporte
-        id_reporte_out = cursor.var(oracledb.NUMBER)
+        # Variable OUT para resultado
+        respuesta_out = cursor.var(oracledb.NUMBER)
 
-        # Llamar al procedimiento almacenado
+        # Llamar al procedimiento con id_leccion
         cursor.callproc("OPERACIONES.sp_op_guardar_reporte", [
-            data['id_materia_profesor'],
+            data['id_leccion'],  
             datetime.strptime(data['fecha'], '%Y-%m-%d').date(),
             lote_asistencias,
-            id_reporte_out
+            respuesta_out
         ])
 
         connection.commit()
         cursor.close()
         connection.close()
 
-        return jsonify({'id_reporte': int(id_reporte_out.getvalue())}), 201
+        return jsonify({'respuesta': int(respuesta_out.getvalue())}), 201
 
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
-    
+        return jsonify({'error': str(e)}), 500    
 
 @bp_reporte.route('/actualizar-reporte/<id_reporte>', methods=['PUT'])
 def actualizar_reporte(id_reporte):
@@ -99,9 +95,8 @@ def actualizar_reporte(id_reporte):
         cursor.callproc("OPERACIONES.sp_op_actualizar_reporte",
         [
             id_reporte,
-            data['nombre'],
-            data['descripcion'],
-            data['estado'],
+            data['id_leccion'],
+            datetime.strptime(data['fecha'], '%Y-%m-%d').date(),
             response
         ])
         cursor.close()
