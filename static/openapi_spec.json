@@ -2,91 +2,34 @@
   "openapi": "3.0.0",
   "info": {
     "title": "dev-final",
-    "version": "1.0.0",
-    "description": ""
+    "description": "",
+    "version": "1.0.0"
   },
   "servers": [
+    {
+      "url": "https://virtserver.swaggerhub.com/organizatio-a98/test/1.0.0",
+      "description": "SwaggerHub API Auto Mocking"
+    },
     {
       "url": "{{baseURL}}"
     }
   ],
   "paths": {
     "/api/estudiante/listar-estudiante": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Estudiante"
+        ],
         "summary": "Listar Estudiante",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:24:53 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "1831"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar Estudiante",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "correo": {
-                        "type": "string",
-                        "format": "email"
-                      },
-                      "estado": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      },
-                      "id_estudiante": {
-                        "type": "integer"
-                      },
-                      "identificacion": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      },
-                      "nombre_completo": {
-                        "type": "string"
-                      },
-                      "nombre_division": {
-                        "type": "string"
-                      },
-                      "seccion": {
-                        "type": "string"
-                      },
-                      "telefono": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      }
-                    }
+                    "$ref": "#/components/schemas/EstudianteListResponse"
                   }
                 }
               }
@@ -96,91 +39,27 @@
       }
     },
     "/api/estudiante/guardar-estudiante": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Estudiante"
+        ],
         "summary": "Guardar Estudiante",
-        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstudianteGuardarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:28:54 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Guardar Estudiante",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "identificacion": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "nombre": {
-                    "type": "string"
-                  },
-                  "apellido": {
-                    "type": "string"
-                  },
-                  "correo": {
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "telefono": {
-                    "type": "string"
-                  },
-                  "estado": {
-                    "type": "string"
-                  },
-                  "id_division": {
-                    "type": "string"
-                  },
-                  "id_seccion_lectiva": {
-                    "type": "integer"
-                  }
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -188,77 +67,29 @@
         }
       }
     },
-    "/api/estudiante/consultar-estudiante/207654321": {
-      "parameters": [],
+    "/api/estudiante/consultar-estudiante/{id}": {
       "get": {
+        "tags": [
+          "Estudiante"
+        ],
         "summary": "Consultar Estudiante",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:29:01 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "188"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar Estudiante",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "correo": {
-                      "type": "string",
-                      "format": "email"
-                    },
-                    "estado": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    },
-                    "identificacion": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    },
-                    "nombre_completo": {
-                      "type": "string"
-                    },
-                    "nombre_division": {
-                      "type": "string"
-                    },
-                    "seccion": {
-                      "type": "string"
-                    },
-                    "telefono": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    }
-                  }
+                  "$ref": "#/components/schemas/EstudianteResponse"
                 }
               }
             }
@@ -266,88 +97,38 @@
         }
       }
     },
-    "/api/estudiante/actualizar-estudiante/1": {
-      "parameters": [],
+    "/api/estudiante/actualizar-estudiante/{id}": {
       "put": {
+        "tags": [
+          "Estudiante"
+        ],
         "summary": "Actualizar Estudiante",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:29:10 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Actualizar Estudiante",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
-        },
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "identificacion": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "nombre": {
-                    "type": "string"
-                  },
-                  "apellido": {
-                    "type": "string"
-                  },
-                  "correo": {
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "telefono": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "estado": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  }
+                "$ref": "#/components/schemas/EstudianteActualizarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizar Estudiante",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -356,74 +137,27 @@
       }
     },
     "/api/estudiante/asignar-seccion": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Estudiante"
+        ],
         "summary": "Asignar Seccion",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:29:18 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Asignar Seccion",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "id_estudiante": {
-                    "type": "integer"
-                  },
-                  "id_division": {
-                    "type": "string"
-                  },
-                  "id_seccion_lectiva": {
-                    "type": "integer"
-                  }
+                "$ref": "#/components/schemas/EstudianteAsignarSeccionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Asignar Seccion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -432,75 +166,20 @@
       }
     },
     "/api/profesor/listar-profesor": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Profesor"
+        ],
         "summary": "Listar",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:29:35 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "1606"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "correo": {
-                        "type": "string",
-                        "format": "email"
-                      },
-                      "estado": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      },
-                      "id_profesor": {
-                        "type": "integer"
-                      },
-                      "identificacion": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      },
-                      "nombre_completo": {
-                        "type": "string"
-                      },
-                      "telefono": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      }
-                    }
+                    "$ref": "#/components/schemas/ProfesorListResponse"
                   }
                 }
               }
@@ -510,87 +189,27 @@
       }
     },
     "/api/profesor/guardar-profesor": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Profesor"
+        ],
         "summary": "Guardar",
-        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfesorGuardarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:50:30 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Guardar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "correo": {
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "estado": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "identificacion": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "nombre": {
-                    "type": "string"
-                  },
-                  "apellido": {
-                    "type": "string"
-                  },
-                  "telefono": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  }
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -598,71 +217,29 @@
         }
       }
     },
-    "/api/profesor/consultar-profesor/110234589": {
-      "parameters": [],
+    "/api/profesor/consultar-profesor/{id}": {
       "get": {
+        "tags": [
+          "Profesor"
+        ],
         "summary": "Consultar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:29:53 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "140"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "correo": {
-                      "type": "string",
-                      "format": "email"
-                    },
-                    "estado": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    },
-                    "identificacion": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    },
-                    "nombre_completo": {
-                      "type": "string"
-                    },
-                    "telefono": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    }
-                  }
+                  "$ref": "#/components/schemas/ProfesorResponse"
                 }
               }
             }
@@ -670,88 +247,38 @@
         }
       }
     },
-    "/api/profesor/actualizar-profesor/7": {
-      "parameters": [],
+    "/api/profesor/actualizar-profesor/{id}": {
       "put": {
+        "tags": [
+          "Profesor"
+        ],
         "summary": "Actualizar",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:30:00 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Actualizar",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
-        },
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "correo": {
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "estado": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "identificacion": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  },
-                  "nombre": {
-                    "type": "string"
-                  },
-                  "apellido": {
-                    "type": "string"
-                  },
-                  "telefono": {
-                    "type": "string",
-                    "format": "utc-millisec"
-                  }
+                "$ref": "#/components/schemas/ProfesorActualizarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -760,71 +287,27 @@
       }
     },
     "/api/profesor/asignar-materia": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Profesor"
+        ],
         "summary": "Asignar Materia",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:30:08 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Asignar Materia",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "id_profesor": {
-                    "type": "integer"
-                  },
-                  "id_materia": {
-                    "type": "integer"
-                  }
+                "$ref": "#/components/schemas/ProfesorAsignarMateriaRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Asignar Materia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -833,59 +316,20 @@
       }
     },
     "/api/division/listar-division": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Division"
+        ],
         "summary": "Listar",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:30:24 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "76"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "id_division": {
-                        "type": "string"
-                      },
-                      "nombre": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/DivisionResponse"
                   }
                 }
               }
@@ -895,68 +339,27 @@
       }
     },
     "/api/division/guardar-division": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Division"
+        ],
         "summary": "Guardar",
-        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DivisionGuardarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:12:18 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Guardar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "nombre": {
-                    "type": "string"
-                  }
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -964,69 +367,38 @@
         }
       }
     },
-    "/api/division/actualizar-division/DIV-1": {
-      "parameters": [],
+    "/api/division/actualizar-division/{id}": {
       "put": {
+        "tags": [
+          "Division"
+        ],
         "summary": "Actualizar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DivisionActualizarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:21:06 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Actualizar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "nombre": {
-                    "type": "string"
-                  }
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -1034,58 +406,29 @@
         }
       }
     },
-    "/api/division/consultar-division/DIV-1": {
-      "parameters": [],
+    "/api/division/consultar-division/{id}": {
       "get": {
+        "tags": [
+          "Division"
+        ],
         "summary": "Consultar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:43:06 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "37"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id_division": {
-                      "type": "string"
-                    },
-                    "nombre": {
-                      "type": "string"
-                    }
-                  }
+                  "$ref": "#/components/schemas/DivisionResponse"
                 }
               }
             }
@@ -1094,56 +437,20 @@
       }
     },
     "/api/seccion/listar-seccion": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Seccion"
+        ],
         "summary": "Listar",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:31:49 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "179"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "seccion": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/SeccionResponse"
                   }
                 }
               }
@@ -1153,81 +460,27 @@
       }
     },
     "/api/seccion/guardar-seccion": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Seccion"
+        ],
         "summary": "Guardar",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string",
-                  "minLength": 0,
-                  "maxLength": 0
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string",
-                  "minLength": 0,
-                  "maxLength": 0
-                },
-                "example": "Sun, 20 Jul 2025 06:32:01 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string",
-                  "minLength": 0,
-                  "maxLength": 0
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "string",
-                  "minLength": 0,
-                  "maxLength": 0
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string",
-                  "minLength": 0,
-                  "maxLength": 0
-                },
-                "example": "close"
-              }
-            },
-            "description": "Guardar",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "id_grado": {
-                    "type": "string"
-                  },
-                  "id_numero_seccion": {
-                    "type": "string"
-                  }
+                "$ref": "#/components/schemas/SeccionGuardarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Guardar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -1236,77 +489,27 @@
       }
     },
     "/api/seccion/guardar-secciones-lectivas": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Seccion"
+        ],
         "summary": "Guardar secciones-lectivas",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:32:09 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "45"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Guardar secciones-lectivas",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "codigo": {
-                      "type": "integer"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "anio": {
-                    "type": "integer"
-                  },
-                  "secciones": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    }
-                  }
+                "$ref": "#/components/schemas/SeccionGuardarSeccionesLectivasRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Guardar secciones-lectivas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeccionLectivaResponse"
                 }
               }
             }
@@ -1314,55 +517,29 @@
         }
       }
     },
-    "/api/seccion/consultar-seccion/11": {
-      "parameters": [],
+    "/api/seccion/consultar-seccion/{id}": {
       "get": {
+        "tags": [
+          "Seccion"
+        ],
         "summary": "Consultar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:32:22 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "25"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "seccion": {
-                      "type": "string"
-                    }
-                  }
+                  "$ref": "#/components/schemas/SeccionResponse"
                 }
               }
             }
@@ -1371,78 +548,20 @@
       }
     },
     "/api/horario/listar-horario": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Horario"
+        ],
         "summary": "Listar",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:32:50 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "896"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "id_horario": {
-                        "type": "integer"
-                      },
-                      "seccion_lectiva": {
-                        "type": "string"
-                      },
-                      "bloque": {
-                        "type": "string",
-                        "format": "style"
-                      },
-                      "lunes": {
-                        "type": "string"
-                      },
-                      "martes": {
-                        "nullable": true
-                      },
-                      "miercoles": {
-                        "nullable": true
-                      },
-                      "jueves": {
-                        "nullable": true
-                      },
-                      "viernes": {
-                        "nullable": true
-                      }
-                    }
+                    "$ref": "#/components/schemas/HorarioListResponse"
                   }
                 }
               }
@@ -1452,68 +571,27 @@
       }
     },
     "/api/horario/guardar-horario": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Horario"
+        ],
         "summary": "Guardar",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:32:57 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "15"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Guardar",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "id_seccion_lectiva": {
-                    "type": "integer"
-                  }
+                "$ref": "#/components/schemas/HorarioGuardarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Guardar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -1522,88 +600,27 @@
       }
     },
     "/api/horario/guardar-lecciones-horario": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Horario"
+        ],
         "summary": "Guardar lecciones",
-        "parameters": [],
-        "responses": {
-          "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:33:06 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Guardar lecciones",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "lecciones": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "id_horario": {
-                          "type": "integer"
-                        },
-                        "id_bloque_horario": {
-                          "type": "integer"
-                        },
-                        "id_profesor_materia": {
-                          "type": "integer"
-                        },
-                        "id_division": {
-                          "type": "string"
-                        },
-                        "id_dia_semana": {
-                          "type": "integer"
-                        }
-                      }
-                    }
-                  }
+                "$ref": "#/components/schemas/HorarioGuardarLeccionesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Guardar lecciones",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -1611,73 +628,31 @@
         }
       }
     },
-    "/api/horario/consultar-horario/10": {
-      "parameters": [],
+    "/api/horario/consultar-horario/{id}": {
       "get": {
+        "tags": [
+          "Horario"
+        ],
         "summary": "Consultar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:33:14 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "525"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "bloque": {
-                        "type": "string",
-                        "format": "style"
-                      },
-                      "lunes": {
-                        "type": "string"
-                      },
-                      "martes": {
-                        "nullable": true
-                      },
-                      "miercoles": {
-                        "nullable": true
-                      },
-                      "jueves": {
-                        "nullable": true
-                      },
-                      "viernes": {
-                        "nullable": true
-                      }
-                    }
+                    "$ref": "#/components/schemas/HorarioDetalleResponse"
                   }
                 }
               }
@@ -1687,76 +662,20 @@
       }
     },
     "/api/reporte/listar-reporte": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Reporte"
+        ],
         "summary": "Listar",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:33:39 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "660"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "bloque_horario": {
-                        "type": "string",
-                        "format": "style"
-                      },
-                      "dia_semana": {
-                        "type": "string"
-                      },
-                      "fecha": {
-                        "type": "string",
-                        "format": "style"
-                      },
-                      "id_reporte": {
-                        "type": "integer"
-                      },
-                      "materia": {
-                        "type": "string"
-                      },
-                      "profesor": {
-                        "type": "string"
-                      },
-                      "seccion_lectiva": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/ReporteResponse"
                   }
                 }
               }
@@ -1766,86 +685,27 @@
       }
     },
     "/api/reporte/guardar-reporte": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Reporte"
+        ],
         "summary": "Guardar reporte (Asistencias)",
-        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReporteGuardarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:33:54 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "16"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Guardar reporte (Asistencias)",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "respuesta": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "id_leccion": {
-                    "type": "integer"
-                  },
-                  "fecha": {
-                    "type": "string",
-                    "format": "date"
-                  },
-                  "asistencias": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "id_estudiante_seccion": {
-                          "type": "integer"
-                        },
-                        "id_tipo_asistencia": {
-                          "type": "integer"
-                        }
-                      }
-                    }
-                  }
+                  "$ref": "#/components/schemas/ReporteSuccessResponse"
                 }
               }
             }
@@ -1853,75 +713,29 @@
         }
       }
     },
-    "/api/reporte/consultar-reporte/6": {
-      "parameters": [],
+    "/api/reporte/consultar-reporte/{id}": {
       "get": {
+        "tags": [
+          "Reporte"
+        ],
         "summary": "Consultar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:34:09 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "224"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "bloque_horario": {
-                      "type": "string",
-                      "format": "style"
-                    },
-                    "dia_semana": {
-                      "type": "string"
-                    },
-                    "fecha": {
-                      "type": "string",
-                      "format": "style"
-                    },
-                    "id_reporte": {
-                      "type": "integer"
-                    },
-                    "materia": {
-                      "type": "string"
-                    },
-                    "profesor": {
-                      "type": "string"
-                    },
-                    "seccion_lectiva": {
-                      "type": "string"
-                    }
-                  }
+                  "$ref": "#/components/schemas/ReporteResponse"
                 }
               }
             }
@@ -1929,73 +743,38 @@
         }
       }
     },
-    "/api/reporte/actualizar-reporte/99": {
-      "parameters": [],
+    "/api/reporte/actualizar-reporte/{id}": {
       "put": {
+        "tags": [
+          "Reporte"
+        ],
         "summary": "Actualizar",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:34:16 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "15"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Actualizar",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
-        },
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "id_leccion": {
-                    "type": "integer"
-                  },
-                  "fecha": {
-                    "type": "string",
-                    "format": "date"
-                  }
+                "$ref": "#/components/schemas/ReporteActualizarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -2003,84 +782,31 @@
         }
       }
     },
-    "/api/asistencia/consultar-asistencia/6": {
-      "parameters": [],
+    "/api/asistencia/consultar-asistencia/{id}": {
       "get": {
+        "tags": [
+          "Asistencia"
+        ],
         "summary": "Listar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:34:25 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "861"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "bloque_horario": {
-                        "type": "string",
-                        "format": "style"
-                      },
-                      "dia_semana": {
-                        "type": "string"
-                      },
-                      "fecha": {
-                        "type": "string",
-                        "format": "style"
-                      },
-                      "identificacion": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      },
-                      "materia": {
-                        "type": "string"
-                      },
-                      "nombre_completo": {
-                        "type": "string"
-                      },
-                      "profesor": {
-                        "type": "string"
-                      },
-                      "seccion": {
-                        "type": "string"
-                      },
-                      "tipo_asistencia": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/AsistenciaResponse"
                   }
                 }
               }
@@ -2089,69 +815,38 @@
         }
       }
     },
-    "/api/asistencia/actualizar-asistencia/42": {
-      "parameters": [],
+    "/api/asistencia/actualizar-asistencia/{id}": {
       "put": {
+        "tags": [
+          "Asistencia"
+        ],
         "summary": "Actualizar",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 06:35:05 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
-            "description": "Actualizar",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
             }
           }
-        },
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "id_tipo_asistencia": {
-                    "type": "integer"
-                  }
+                "$ref": "#/components/schemas/AsistenciaActualizarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Actualizar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -2160,66 +855,20 @@
       }
     },
     "/api/materia/listar-materia": {
-      "parameters": [],
       "get": {
+        "tags": [
+          "Materia"
+        ],
         "summary": "Listar",
-        "parameters": [],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:31:05 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "581"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Listar",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "properties": {
-                      "detalle": {
-                        "type": "string"
-                      },
-                      "estado": {
-                        "type": "string",
-                        "format": "utc-millisec"
-                      },
-                      "id_materia": {
-                        "type": "integer"
-                      },
-                      "nombre": {
-                        "type": "string"
-                      }
-                    }
+                    "$ref": "#/components/schemas/MateriaResponse"
                   }
                 }
               }
@@ -2229,74 +878,27 @@
       }
     },
     "/api/materia/guardar-materia": {
-      "parameters": [],
       "post": {
+        "tags": [
+          "Materia"
+        ],
         "summary": "Guardar",
-        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MateriaGuardarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:35:05 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Guardar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "nombre": {
-                    "type": "string"
-                  },
-                  "detalle": {
-                    "type": "string"
-                  },
-                  "estado": {
-                    "type": "integer"
-                  }
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -2304,75 +906,38 @@
         }
       }
     },
-    "/api/materia/actualizar-materia/21": {
-      "parameters": [],
+    "/api/materia/actualizar-materia/{id}": {
       "put": {
+        "tags": [
+          "Materia"
+        ],
         "summary": "Actualizar Copy",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MateriaActualizarRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:37:46 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "14"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Actualizar Copy",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "integer"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "nombre": {
-                    "type": "string"
-                  },
-                  "detalle": {
-                    "type": "string"
-                  },
-                  "estado": {
-                    "type": "integer"
-                  }
+                  "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
               }
             }
@@ -2380,68 +945,595 @@
         }
       }
     },
-    "/api/materia/consultar-materia/2": {
-      "parameters": [],
+    "/api/materia/consultar-materia/{id}": {
       "get": {
+        "tags": [
+          "Materia"
+        ],
         "summary": "Consultar",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "headers": {
-              "Server": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Werkzeug/3.1.3 Python/3.10.3"
-              },
-              "Date": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "Sun, 20 Jul 2025 07:32:26 GMT"
-              },
-              "Content-Type": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "application/json"
-              },
-              "Content-Length": {
-                "schema": {
-                  "type": "integer"
-                },
-                "example": "138"
-              },
-              "Connection": {
-                "schema": {
-                  "type": "string"
-                },
-                "example": "close"
-              }
-            },
             "description": "Consultar",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "detalle": {
-                      "type": "string"
-                    },
-                    "estado": {
-                      "type": "string",
-                      "format": "utc-millisec"
-                    },
-                    "id_materia": {
-                      "type": "integer"
-                    },
-                    "nombre": {
-                      "type": "string"
-                    }
-                  }
+                  "$ref": "#/components/schemas/MateriaResponse"
                 }
               }
             }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EstudianteListResponse": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "id_estudiante": {
+            "type": "integer"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre_completo": {
+            "type": "string"
+          },
+          "nombre_division": {
+            "type": "string"
+          },
+          "seccion": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "EstudianteGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellido": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "telefono": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "id_division": {
+            "type": "string"
+          },
+          "id_seccion_lectiva": {
+            "type": "integer"
+          }
+        }
+      },
+      "GenericSuccessResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "integer"
+          }
+        }
+      },
+      "EstudianteResponse": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre_completo": {
+            "type": "string"
+          },
+          "nombre_division": {
+            "type": "string"
+          },
+          "seccion": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "EstudianteActualizarRequest": {
+        "type": "object",
+        "properties": {
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellido": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "telefono": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          }
+        }
+      },
+      "EstudianteAsignarSeccionRequest": {
+        "type": "object",
+        "properties": {
+          "id_estudiante": {
+            "type": "integer"
+          },
+          "id_division": {
+            "type": "string"
+          },
+          "id_seccion_lectiva": {
+            "type": "integer"
+          }
+        }
+      },
+      "ProfesorListResponse": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "id_profesor": {
+            "type": "integer"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre_completo": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfesorGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellido": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfesorResponse": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre_completo": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfesorActualizarRequest": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellido": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "ProfesorAsignarMateriaRequest": {
+        "type": "object",
+        "properties": {
+          "id_profesor": {
+            "type": "integer"
+          },
+          "id_materia": {
+            "type": "integer"
+          }
+        }
+      },
+      "DivisionResponse": {
+        "type": "object",
+        "properties": {
+          "id_division": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "DivisionGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "DivisionActualizarRequest": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "SeccionResponse": {
+        "type": "object",
+        "properties": {
+          "seccion": {
+            "type": "string"
+          }
+        }
+      },
+      "SeccionGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "id_grado": {
+            "type": "string"
+          },
+          "id_numero_seccion": {
+            "type": "string"
+          }
+        }
+      },
+      "SeccionGuardarSeccionesLectivasRequest": {
+        "type": "object",
+        "properties": {
+          "anio": {
+            "type": "integer"
+          },
+          "secciones": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "SeccionLectivaResponse": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "integer"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "HorarioListResponse": {
+        "type": "object",
+        "properties": {
+          "id_horario": {
+            "type": "integer"
+          },
+          "seccion_lectiva": {
+            "type": "string"
+          },
+          "bloque": {
+            "type": "string"
+          },
+          "lunes": {
+            "type": "string"
+          },
+          "martes": {
+            "nullable": true
+          },
+          "miercoles": {
+            "nullable": true
+          },
+          "jueves": {
+            "nullable": true
+          },
+          "viernes": {
+            "nullable": true
+          }
+        }
+      },
+      "HorarioGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "id_seccion_lectiva": {
+            "type": "integer"
+          }
+        }
+      },
+      "HorarioGuardarLeccionesRequest": {
+        "type": "object",
+        "properties": {
+          "lecciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HorarioLeccion"
+            }
+          }
+        }
+      },
+      "HorarioLeccion": {
+        "type": "object",
+        "properties": {
+          "id_horario": {
+            "type": "integer"
+          },
+          "id_bloque_horario": {
+            "type": "integer"
+          },
+          "id_profesor_materia": {
+            "type": "integer"
+          },
+          "id_division": {
+            "type": "string"
+          },
+          "id_dia_semana": {
+            "type": "integer"
+          }
+        }
+      },
+      "HorarioDetalleResponse": {
+        "type": "object",
+        "properties": {
+          "bloque": {
+            "type": "string"
+          },
+          "lunes": {
+            "type": "string"
+          },
+          "martes": {
+            "nullable": true
+          },
+          "miercoles": {
+            "nullable": true
+          },
+          "jueves": {
+            "nullable": true
+          },
+          "viernes": {
+            "nullable": true
+          }
+        }
+      },
+      "ReporteResponse": {
+        "type": "object",
+        "properties": {
+          "bloque_horario": {
+            "type": "string"
+          },
+          "dia_semana": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string"
+          },
+          "id_reporte": {
+            "type": "integer"
+          },
+          "materia": {
+            "type": "string"
+          },
+          "profesor": {
+            "type": "string"
+          },
+          "seccion_lectiva": {
+            "type": "string"
+          }
+        }
+      },
+      "ReporteGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "id_leccion": {
+            "type": "integer"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date"
+          },
+          "asistencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReporteAsistencia"
+            }
+          }
+        }
+      },
+      "ReporteAsistencia": {
+        "type": "object",
+        "properties": {
+          "id_estudiante_seccion": {
+            "type": "integer"
+          },
+          "id_tipo_asistencia": {
+            "type": "integer"
+          }
+        }
+      },
+      "ReporteSuccessResponse": {
+        "type": "object",
+        "properties": {
+          "respuesta": {
+            "type": "integer"
+          }
+        }
+      },
+      "ReporteActualizarRequest": {
+        "type": "object",
+        "properties": {
+          "id_leccion": {
+            "type": "integer"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "AsistenciaResponse": {
+        "type": "object",
+        "properties": {
+          "bloque_horario": {
+            "type": "string"
+          },
+          "dia_semana": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "materia": {
+            "type": "string"
+          },
+          "nombre_completo": {
+            "type": "string"
+          },
+          "profesor": {
+            "type": "string"
+          },
+          "seccion": {
+            "type": "string"
+          },
+          "tipo_asistencia": {
+            "type": "string"
+          }
+        }
+      },
+      "AsistenciaActualizarRequest": {
+        "type": "object",
+        "properties": {
+          "id_tipo_asistencia": {
+            "type": "integer"
+          }
+        }
+      },
+      "MateriaResponse": {
+        "type": "object",
+        "properties": {
+          "detalle": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "id_materia": {
+            "type": "integer"
+          },
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "MateriaGuardarRequest": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "detalle": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "integer"
+          }
+        }
+      },
+      "MateriaActualizarRequest": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "detalle": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "integer"
           }
         }
       }

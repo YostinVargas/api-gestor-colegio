@@ -1,2 +1,4 @@
-Flask
+flask
+flask_cors
 oracledb
+flask_swagger_ui
