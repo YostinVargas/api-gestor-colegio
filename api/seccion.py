@@ -23,6 +23,35 @@ def listar_secciones():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+
+@bp_seccion.route('/listar-seccion-lectiva', methods=['GET'])
+def listar_seccion_lectiva():
+    try:
+        connection = get_oracle_connection()
+        cursor = connection.cursor()
+
+        out_cursor = cursor.var(oracledb.CURSOR)
+        
+        # Llama al procedimiento almacenado
+        cursor.callproc("OPERACIONES.sp_op_listar_seccion_lectiva", [out_cursor])
+        
+        result_cursor = out_cursor.getvalue()
+        columns = [col[0].lower() for col in result_cursor.description]
+        rows = result_cursor.fetchall()
+
+        # Cierre de cursores y conexión
+        if result_cursor is not None:
+            result_cursor.close()
+        cursor.close()
+        connection.close()
+
+        # Transformación de resultado a lista de diccionarios
+        result = [dict(zip(columns, row)) for row in rows]
+        return jsonify(result), 200
+
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
 @bp_seccion.route('/consultar-seccion/<id_seccion>', methods=['GET'])
 def consultar_seccion(id_seccion):
     try:

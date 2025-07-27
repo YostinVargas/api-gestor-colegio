@@ -32,14 +32,13 @@ def consultar_reporte(id_reporte):
         cursor.callproc("OPERACIONES.sp_op_consultar_reporte", [id_reporte, out_cursor])
         result_cursor = out_cursor.getvalue()
         columns = [col[0].lower() for col in result_cursor.description]
-        row = result_cursor.fetchone()
+        rows = result_cursor.fetchall()
         result_cursor.close()
         cursor.close()
         connection.close()
-        if row:
-            return jsonify(dict(zip(columns, row))), 200
-        else:
-            return jsonify({'message': 'Reporte no encontrado'}), 404
+        result = [dict(zip(columns, row)) for row in rows]
+       
+        return jsonify(result), 200
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
@@ -85,6 +84,7 @@ def guardar_reporte():
     except Exception as e:
         return jsonify({'error': str(e)}), 500    
 
+#TODO: Actualizar reporte
 @bp_reporte.route('/actualizar-reporte/<id_reporte>', methods=['PUT'])
 def actualizar_reporte(id_reporte):
     try:

@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "dev-final",
-    "description": "",
+    "description": "API para la gestión de estudiantes, profesores, materias, divisiones, secciones, horarios, lecciones, asistencias y reportes. Permite la administración completa del sistema de asistencia escolar.",
     "version": "1.0.0"
   },
   "servers": [
@@ -21,9 +21,11 @@
           "Estudiante"
         ],
         "summary": "Listar Estudiante",
+        "description": "Obtiene la lista de todos los estudiantes registrados en el sistema.",
+        "parameters": [],
         "responses": {
           "200": {
-            "description": "Listar Estudiante",
+            "description": "Lista de estudiantes obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -31,7 +33,27 @@
                   "items": {
                     "$ref": "#/components/schemas/EstudianteListResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_estudiante": 1,
+                    "identificacion": "12345678",
+                    "nombre_completo": "Juan Pérez",
+                    "correo": "juan.perez@email.com",
+                    "telefono": "0999999999",
+                    "estado": "activo",
+                    "nombre_division": "A",
+                    "seccion": "1"
+                  }
+                ]
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor.",
+            "content": {
+              "application/json": {
+                "example": {"error": "Descripción del error"}
               }
             }
           }
@@ -44,23 +66,42 @@
           "Estudiante"
         ],
         "summary": "Guardar Estudiante",
+        "description": "Guarda un nuevo estudiante en el sistema.",
         "requestBody": {
+          "description": "Datos del estudiante a registrar.",
+          "required": true,
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EstudianteGuardarRequest"
+              "schema": {"$ref": "#/components/schemas/EstudianteGuardarRequest"},
+              "example": {
+                "identificacion": "12345678",
+                "nombre": "Juan",
+                "apellido": "Pérez",
+                "correo": "juan.perez@email.com",
+                "telefono": "0999999999",
+                "estado": "activo",
+                "id_division": "A",
+                "id_seccion_lectiva": 1
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Guardar Estudiante",
+            "description": "Estudiante guardado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GenericSuccessResponse"
                 }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor.",
+            "content": {
+              "application/json": {
+                "example": {"error": "Descripción del error"}
               }
             }
           }
@@ -73,6 +114,7 @@
           "Estudiante"
         ],
         "summary": "Consultar Estudiante",
+        "description": "Obtiene los detalles de un estudiante específico por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -85,11 +127,20 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar Estudiante",
+            "description": "Estudiante consultado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EstudianteResponse"
+                },
+                "example": {
+                  "identificacion": "12345678",
+                  "nombre_completo": "Juan Pérez",
+                  "correo": "juan.perez@email.com",
+                  "telefono": "0999999999",
+                  "estado": "activo",
+                  "nombre_division": "A",
+                  "seccion": "1"
                 }
               }
             }
@@ -103,6 +154,7 @@
           "Estudiante"
         ],
         "summary": "Actualizar Estudiante",
+        "description": "Actualiza los datos de un estudiante existente por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -124,7 +176,7 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizar Estudiante",
+            "description": "Estudiante actualizado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -142,6 +194,7 @@
           "Estudiante"
         ],
         "summary": "Asignar Seccion",
+        "description": "Asigna una sección a un estudiante existente.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -153,7 +206,7 @@
         },
         "responses": {
           "200": {
-            "description": "Asignar Seccion",
+            "description": "Sección asignada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -171,9 +224,10 @@
           "Profesor"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de todos los profesores registrados en el sistema.",
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de profesores obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -181,7 +235,17 @@
                   "items": {
                     "$ref": "#/components/schemas/ProfesorListResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_profesor": 1,
+                    "identificacion": "12345678",
+                    "nombre_completo": "Juan Pérez",
+                    "correo": "juan.perez@email.com",
+                    "telefono": "0999999999",
+                    "estado": "activo"
+                  }
+                ]
               }
             }
           }
@@ -194,6 +258,7 @@
           "Profesor"
         ],
         "summary": "Guardar",
+        "description": "Guarda un nuevo profesor en el sistema.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -205,7 +270,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar",
+            "description": "Profesor guardado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -223,6 +288,7 @@
           "Profesor"
         ],
         "summary": "Consultar",
+        "description": "Obtiene los detalles de un profesor específico por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -235,11 +301,18 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar",
+            "description": "Profesor consultado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProfesorResponse"
+                },
+                "example": {
+                  "identificacion": "12345678",
+                  "nombre_completo": "Juan Pérez",
+                  "correo": "juan.perez@email.com",
+                  "telefono": "0999999999",
+                  "estado": "activo"
                 }
               }
             }
@@ -253,6 +326,7 @@
           "Profesor"
         ],
         "summary": "Actualizar",
+        "description": "Actualiza los datos de un profesor existente por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -274,7 +348,7 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizar",
+            "description": "Profesor actualizado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -292,6 +366,7 @@
           "Profesor"
         ],
         "summary": "Asignar Materia",
+        "description": "Asigna una materia a un profesor existente.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -303,7 +378,7 @@
         },
         "responses": {
           "200": {
-            "description": "Asignar Materia",
+            "description": "Materia asignada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -321,9 +396,10 @@
           "Division"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de todas las divisiones registradas en el sistema.",
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de divisiones obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -331,7 +407,13 @@
                   "items": {
                     "$ref": "#/components/schemas/DivisionResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_division": "A",
+                    "nombre": "A"
+                  }
+                ]
               }
             }
           }
@@ -344,6 +426,7 @@
           "Division"
         ],
         "summary": "Guardar",
+        "description": "Guarda una nueva división en el sistema.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -355,7 +438,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar",
+            "description": "División guardada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -373,6 +456,7 @@
           "Division"
         ],
         "summary": "Actualizar",
+        "description": "Actualiza los datos de una división existente por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -394,7 +478,7 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizar",
+            "description": "División actualizada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -412,6 +496,7 @@
           "Division"
         ],
         "summary": "Consultar",
+        "description": "Obtiene los detalles de una división específica por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -424,11 +509,15 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar",
+            "description": "División consultada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DivisionResponse"
+                },
+                "example": {
+                  "id_division": "A",
+                  "nombre": "A"
                 }
               }
             }
@@ -442,9 +531,10 @@
           "Seccion"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de todas las secciones registradas en el sistema.",
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de secciones obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -452,7 +542,12 @@
                   "items": {
                     "$ref": "#/components/schemas/SeccionResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "seccion": "1"
+                  }
+                ]
               }
             }
           }
@@ -465,6 +560,7 @@
           "Seccion"
         ],
         "summary": "Guardar",
+        "description": "Guarda una nueva sección en el sistema.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -476,7 +572,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar",
+            "description": "Sección guardada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -494,6 +590,7 @@
           "Seccion"
         ],
         "summary": "Guardar secciones-lectivas",
+        "description": "Guarda las secciones lectivas para un año específico.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -505,7 +602,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar secciones-lectivas",
+            "description": "Secciones lectivas guardadas exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -523,6 +620,7 @@
           "Seccion"
         ],
         "summary": "Consultar",
+        "description": "Obtiene los detalles de una sección específica por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -535,11 +633,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar",
+            "description": "Sección consultada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SeccionResponse"
+                },
+                "example": {
+                  "seccion": "1"
                 }
               }
             }
@@ -553,9 +654,10 @@
           "Horario"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de todos los horarios registrados en el sistema.",
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de horarios obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -563,7 +665,19 @@
                   "items": {
                     "$ref": "#/components/schemas/HorarioListResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_horario": 1,
+                    "seccion_lectiva": "1",
+                    "bloque": "A",
+                    "lunes": "1",
+                    "martes": "2",
+                    "miercoles": "3",
+                    "jueves": "4",
+                    "viernes": "5"
+                  }
+                ]
               }
             }
           }
@@ -576,6 +690,7 @@
           "Horario"
         ],
         "summary": "Guardar",
+        "description": "Guarda un nuevo horario en el sistema.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -587,7 +702,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar",
+            "description": "Horario guardado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -605,6 +720,7 @@
           "Horario"
         ],
         "summary": "Guardar lecciones",
+        "description": "Guarda las lecciones para un horario específico.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -616,7 +732,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar lecciones",
+            "description": "Lecciones guardadas exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -634,6 +750,7 @@
           "Horario"
         ],
         "summary": "Consultar",
+        "description": "Obtiene los detalles de un horario específico por su ID, incluyendo las lecciones asignadas.",
         "parameters": [
           {
             "name": "id",
@@ -646,7 +763,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar",
+            "description": "Horario consultado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -654,7 +771,17 @@
                   "items": {
                     "$ref": "#/components/schemas/HorarioDetalleResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "bloque": "A",
+                    "lunes": "1",
+                    "martes": "2",
+                    "miercoles": "3",
+                    "jueves": "4",
+                    "viernes": "5"
+                  }
+                ]
               }
             }
           }
@@ -667,9 +794,10 @@
           "Reporte"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de todos los reportes registrados en el sistema.",
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de reportes obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -677,7 +805,18 @@
                   "items": {
                     "$ref": "#/components/schemas/ReporteResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_reporte": 1,
+                    "bloque_horario": "A",
+                    "dia_semana": "Lunes",
+                    "fecha": "2023-10-23",
+                    "materia": "Matemática",
+                    "profesor": "Juan Pérez",
+                    "seccion_lectiva": "1"
+                  }
+                ]
               }
             }
           }
@@ -690,6 +829,7 @@
           "Reporte"
         ],
         "summary": "Guardar reporte (Asistencias)",
+        "description": "Guarda un nuevo reporte de asistencias para un estudiante y lección específicos.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -701,7 +841,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar reporte (Asistencias)",
+            "description": "Reporte guardado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -719,6 +859,7 @@
           "Reporte"
         ],
         "summary": "Consultar",
+        "description": "Obtiene los detalles de un reporte específico por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -731,11 +872,20 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar",
+            "description": "Reporte consultado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReporteResponse"
+                },
+                "example": {
+                  "id_reporte": 1,
+                  "bloque_horario": "A",
+                  "dia_semana": "Lunes",
+                  "fecha": "2023-10-23",
+                  "materia": "Matemática",
+                  "profesor": "Juan Pérez",
+                  "seccion_lectiva": "1"
                 }
               }
             }
@@ -749,6 +899,7 @@
           "Reporte"
         ],
         "summary": "Actualizar",
+        "description": "Actualiza los datos de un reporte existente por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -770,7 +921,7 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizar",
+            "description": "Reporte actualizado exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -788,6 +939,7 @@
           "Asistencia"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de asistencias registradas para un estudiante específico por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -800,7 +952,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de asistencias obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -808,7 +960,21 @@
                   "items": {
                     "$ref": "#/components/schemas/AsistenciaResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_asistencia": 1,
+                    "bloque_horario": "A",
+                    "dia_semana": "Lunes",
+                    "fecha": "2023-10-23",
+                    "identificacion": "12345678",
+                    "materia": "Matemática",
+                    "nombre_completo": "Juan Pérez",
+                    "profesor": "Juan Pérez",
+                    "seccion": "1",
+                    "tipo_asistencia": "Presente"
+                  }
+                ]
               }
             }
           }
@@ -821,6 +987,7 @@
           "Asistencia"
         ],
         "summary": "Actualizar",
+        "description": "Actualiza el tipo de asistencia de un estudiante para un horario específico por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -842,7 +1009,7 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizar",
+            "description": "Asistencia actualizada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -860,9 +1027,10 @@
           "Materia"
         ],
         "summary": "Listar",
+        "description": "Obtiene la lista de todas las materias registradas en el sistema.",
         "responses": {
           "200": {
-            "description": "Listar",
+            "description": "Lista de materias obtenida exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -870,7 +1038,15 @@
                   "items": {
                     "$ref": "#/components/schemas/MateriaResponse"
                   }
-                }
+                },
+                "example": [
+                  {
+                    "id_materia": 1,
+                    "nombre": "Matemática",
+                    "detalle": "Matemática básica",
+                    "estado": "activo"
+                  }
+                ]
               }
             }
           }
@@ -883,6 +1059,7 @@
           "Materia"
         ],
         "summary": "Guardar",
+        "description": "Guarda una nueva materia en el sistema.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -894,7 +1071,7 @@
         },
         "responses": {
           "201": {
-            "description": "Guardar",
+            "description": "Materia guardada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -912,6 +1089,7 @@
           "Materia"
         ],
         "summary": "Actualizar Copy",
+        "description": "Actualiza los datos de una materia existente por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -933,7 +1111,7 @@
         },
         "responses": {
           "200": {
-            "description": "Actualizar Copy",
+            "description": "Materia actualizada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
@@ -951,6 +1129,7 @@
           "Materia"
         ],
         "summary": "Consultar",
+        "description": "Obtiene los detalles de una materia específica por su ID.",
         "parameters": [
           {
             "name": "id",
@@ -963,11 +1142,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Consultar",
+            "description": "Materia consultada exitosamente.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MateriaResponse"
+                },
+                "example": {
+                  "id_materia": 1,
+                  "nombre": "Matemática",
+                  "detalle": "Matemática básica",
+                  "estado": "activo"
                 }
               }
             }
@@ -1010,33 +1195,18 @@
       },
       "EstudianteGuardarRequest": {
         "type": "object",
+        "description": "Objeto para registrar un nuevo estudiante.",
         "properties": {
-          "identificacion": {
-            "type": "string"
-          },
-          "nombre": {
-            "type": "string"
-          },
-          "apellido": {
-            "type": "string"
-          },
-          "correo": {
-            "type": "string",
-            "format": "email"
-          },
-          "telefono": {
-            "type": "string"
-          },
-          "estado": {
-            "type": "string"
-          },
-          "id_division": {
-            "type": "string"
-          },
-          "id_seccion_lectiva": {
-            "type": "integer"
-          }
-        }
+          "identificacion": {"type": "string", "description": "Cédula o identificación del estudiante."},
+          "nombre": {"type": "string", "description": "Nombre del estudiante."},
+          "apellido": {"type": "string", "description": "Apellido del estudiante."},
+          "correo": {"type": "string", "format": "email", "description": "Correo electrónico del estudiante."},
+          "telefono": {"type": "string", "description": "Teléfono de contacto."},
+          "estado": {"type": "string", "description": "Estado del estudiante (activo/inactivo)."},
+          "id_division": {"type": "string", "description": "ID de la división a la que pertenece."},
+          "id_seccion_lectiva": {"type": "integer", "description": "ID de la sección lectiva asignada."}
+        },
+        "required": ["identificacion", "nombre", "apellido", "correo", "telefono", "estado", "id_division", "id_seccion_lectiva"]
       },
       "GenericSuccessResponse": {
         "type": "object",

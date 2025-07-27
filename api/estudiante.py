@@ -87,8 +87,6 @@ def consultar_estudiante(identificacion):
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
-
-
 @bp_estudiante.route('/actualizar-estudiante/<id_estudiante>', methods=['PUT'])
 def actualizar_estudiante(id_estudiante):
     try:

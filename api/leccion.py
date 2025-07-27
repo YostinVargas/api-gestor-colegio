@@ -6,7 +6,7 @@ from db.oracle_connection import get_oracle_connection
 bp_leccion = Blueprint('bp_leccion', __name__)
 
 @bp_leccion.route('/listar-leccion', methods=['GET'])
-def listar_leccions():
+def listar_lecciones():
     try:
         connection = get_oracle_connection()
         cursor = connection.cursor()
@@ -22,9 +22,32 @@ def listar_leccions():
         return jsonify(result), 200
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+    
+
+@bp_leccion.route('/consultar-leccion/<id_leccion>', methods=['GET'])
+def consultar_leccion(id_leccion):
+    try:
+        connection = get_oracle_connection()
+        cursor = connection.cursor()
+        out_cursor = cursor.var(oracledb.CURSOR)
+        cursor.callproc("OPERACIONES.sp_op_consultar_leccion", [id_leccion, out_cursor])
+        result_cursor = out_cursor.getvalue()
+        columns = [col[0].lower() for col in result_cursor.description]
+        row = result_cursor.fetchone()
+        result_cursor.close()
+        cursor.close()
+        connection.close()
+        if row:
+            return jsonify(dict(zip(columns, row))), 200
+        else:
+            return jsonify({'message': 'leccion no encontrado'}), 404
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
 
 @bp_leccion.route('/listar-leccion-por-profesor/<id_profesor>', methods=['GET'])
-def consultar_leccion(id_profesor):
+def consultar_leccion_por_profesor(id_profesor):
     try:
         connection = get_oracle_connection()
         cursor = connection.cursor()
