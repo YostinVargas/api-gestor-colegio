@@ -157,3 +157,21 @@ def listar_numero_seccion():
         return jsonify(result), 200
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+@bp_seccion.route('/consultar-divisiones-seccion-lectiva/<id_seccion_lectiva>', methods=['GET'])
+def consultar_divisiones_seccion_lectiva(id_seccion_lectiva):
+    try:
+        connection = get_oracle_connection()
+        cursor = connection.cursor()
+        out_cursor = cursor.var(oracledb.CURSOR)
+        cursor.callproc("OPERACIONES.sp_op_consultar_divisiones_seccion_lectiva", [id_seccion_lectiva, out_cursor])
+        result_cursor = out_cursor.getvalue()
+        columns = [col[0].lower() for col in result_cursor.description]
+        rows = result_cursor.fetchall()
+        result_cursor.close()
+        cursor.close()
+        connection.close()
+        result = [dict(zip(columns, row)) for row in rows]
+        return jsonify(result), 200
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500

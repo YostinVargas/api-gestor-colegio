@@ -122,12 +122,12 @@ def asignar_seccion_lectiva():
         cursor.callproc("OPERACIONES.sp_op_actualizar_estudiante_seccion",
         [
             data['id_estudiante'],
-            data['id_division'],
-            data['id_seccion_lectiva'],
+            # data['id_division'],
+            data['id_seccion_lectiva_division'],
             response
         ])
 
-        print(data['id_estudiante'], data['id_division'], data['id_seccion_lectiva'])
+        print(data['id_estudiante'], data['id_seccion_lectiva_division'])
         print("res:" + str(response.getvalue()))
 
         cursor.close()

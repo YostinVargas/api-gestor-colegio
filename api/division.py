@@ -22,6 +22,7 @@ def listar_divisiones():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+
 @bp_division.route('/guardar-division', methods=['POST'])
 def guardar_division():
     try:
